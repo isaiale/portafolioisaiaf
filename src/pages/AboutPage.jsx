@@ -3,110 +3,105 @@ import SkillTag from "../components/SkillTag";
 import Button from "../components/Button";
 import LanguageSkill from "../components/LanguageSkill";
 import Education from "../components/Education";
+import portfolioData from "../data/portfolio.json";
+
+const perfil = portfolioData?.perfil ?? {};
+const habilidades = Array.isArray(portfolioData?.habilidades)
+  ? portfolioData.habilidades
+  : [];
+const idiomas = Array.isArray(portfolioData?.idiomas)
+  ? portfolioData.idiomas
+  : [];
+const educacion = Array.isArray(portfolioData?.educacion)
+  ? portfolioData.educacion
+  : [];
 
 const AboutPage = () => {
-  // Datos para las etiquetas
-  const frontendSkills = [
-    "HTML",
-    "CSS",
-    "Bootstrap",
-    "Javascript",
-    "Vue",
-    "React",
-    "Angular",
-  ];
-  const backendSkills = [
-    "PHP",
-    "JAVA",
-    "Python",
-    "C++",
-    "Node.js",
-    "Express.js",
-  ];
-  const databaseSkills = ["MySQL", "PostgreSQL", "MongoDB"];
-  const languageSkills = [
-    { language: "Ingles", percentage: 40 },
-    { language: "Español", percentage: 100 },
-  ];
-
   return (
-    <div className="bg-gray-100 min-h-screen p-8 mt-5">
-      {/* Título */}
-      <h1 className="text-3xl font-bold text-center mb-10">Sobre Mí</h1>
+    <section
+      id="about"
+      className="bg-bg text-text min-h-screen py-12 px-4 sm:px-6 lg:px-8 scroll-mt-20"
+    >
+      <div className="max-w-6xl mx-auto space-y-12">
+        {/* Encabezado de sección */}
+        <header className="text-center max-w-2xl mx-auto">
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-text">
+            Sobre Mí
+          </h1>
+          {perfil.rol && (
+            <p className="text-primary font-medium mt-2">{perfil.rol}</p>
+          )}
+        </header>
 
-      <div className="container mx-auto flex flex-col md:flex-row justify-between items-start gap-9">
-        {/* Introducción */}
-        <div className="bg-white rounded-lg shadow-md p-6 w-full md:w-1/1">
-          <h2 className="text-xl text-center font-semibold mb-4">
-          Mi Introducción
-          </h2>
-          <p className="text-gray-600 mb-6 text-center md:text-left">
-            Soy Isai Alejandro Flores, Ing en desarrollado y gestión de software con experiencia
-            en frontend y backend. He trabajado en proyectos de aplicaciones
-            móviles, videojuegos y sistemas web, utilizando metodologías ágiles
-            como Scrum y XP. Estoy comprometido con el aprendizaje continuo y me
-            apasiona crear soluciones innovadoras que brinden excelentes
-            experiencias de usuario.
-          </p>
-          <div className="flex justify-center">
-            <Button
-              text="Descargar CV"
-              iconClass="fa-solid fa-download"
-              variant="blue"
-              downloadUrl="/Cv-IsaiAlejandroFlores.pdf" // Ruta o URL de tu archivo
-            />
+        {/* Bloque principal: Perfil/Idiomas (izq) + Habilidades (der) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-4 space-y-6">
+            {/* Introducción */}
+            <article className="bg-surface rounded-xl shadow-md p-6 border border-border/60">
+              <h2 className="font-heading text-xl font-semibold text-text mb-3">
+                Mi Introducción
+              </h2>
+              <p className="text-text-muted text-sm sm:text-base leading-relaxed mb-6">
+                {perfil.introduccion || perfil.resumen}
+              </p>
+              <Button
+                iconClass="fa-solid fa-download"
+                variant="blue"
+                downloadUrl={true}
+              />
+            </article>
+
+            {/* Idiomas */}
+            {idiomas.length > 0 && (
+              <article className="bg-surface rounded-xl shadow-md p-6 border border-border/60">
+                <h2 className="font-heading text-xl font-semibold text-text mb-4">
+                  Idiomas
+                </h2>
+                <div className="flex flex-wrap gap-4">
+                  {idiomas.map((lang, idx) => (
+                    <LanguageSkill
+                      key={lang.language || `lang-${idx}`}
+                      language={lang.language}
+                      percentage={lang.percentage}
+                    />
+                  ))}
+                </div>
+              </article>
+            )}
           </div>
+
+          {/* Habilidades */}
+          {habilidades.length > 0 && (
+            <div className="lg:col-span-8 bg-surface rounded-xl shadow-md p-6 border border-border/60">
+              <h2 className="font-heading text-xl font-semibold text-text mb-5">
+                Habilidades Técnicas
+              </h2>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                {habilidades.map((grupo, idx) => (
+                  <div
+                    key={grupo.categoria || `cat-${idx}`}
+                    className="rounded-lg bg-bg/60 border border-border/50 p-4"
+                  >
+                    <h3 className="font-heading text-sm font-semibold uppercase tracking-wide text-primary mb-3">
+                      {grupo.categoria}
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {(grupo.items ?? []).map((skill) => (
+                        <SkillTag key={skill} skill={skill} />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Habilidades */}
-        <div className="grid grid-cols-3 gap-6 md:grid-cols-4 w-full">
-          {/* Frontend Column */}
-          <div className="flex flex-col items-center">
-            <h3 className="text-lg font-semibold mb-3">Frontend</h3>
-            <div className="grid grid-cols-1 gap-1">
-              {frontendSkills.map((skill, index) => (
-                <SkillTag key={index} skill={skill} />
-              ))}
-            </div>
-          </div>
-
-          {/* Backend Column */}
-          <div className="flex flex-col items-center">
-            <h3 className="text-lg font-semibold mb-3">Backend</h3>
-            <div className="grid grid-cols-1 gap-1">
-              {backendSkills.map((skill, index) => (
-                <SkillTag key={index} skill={skill} />
-              ))}
-            </div>
-          </div>
-
-          {/* Database Column */}
-          <div className="flex flex-col items-center">
-            <h3 className="text-lg font-semibold mb-3">Database</h3>
-            <div className="grid grid-cols-1 gap-1">
-              {databaseSkills.map((skill, index) => (
-                <SkillTag key={index} skill={skill} />
-              ))}
-            </div>
-          </div>
-        </div>
+        {/* Educación */}
+        <Education items={educacion} />
       </div>
-      {/* idiomas */}
-      <div className="bg-white p-6 rounded-lg shadow-md w-full md:w-1/1 mt-6">
-        <h2 className="text-xl text-center font-semibold mb-4">Idiomas</h2>
-        <div className="flex flex-wrap gap-6 justify-center">
-          {languageSkills.map((lang, index) => (
-            <LanguageSkill
-              key={index}
-              language={lang.language}
-              percentage={lang.percentage}
-            />
-          ))}
-        </div>
-      </div>
-      {/* Educación */}
-      <Education />
-    </div>
+    </section>
   );
 };
 

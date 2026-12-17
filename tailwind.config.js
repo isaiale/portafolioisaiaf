@@ -1,10 +1,33 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./src/**/*.{js,jsx,ts,tsx}", // Asegúrate de incluir archivos React
-  ],
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
-    extend: {}, // Aquí puedes extender las configuraciones predeterminadas
+    extend: {
+      colors: {
+        bg: "var(--color-bg)",
+        surface: "var(--color-surface)",
+        "surface-muted": "var(--color-surface-muted)",
+        border: "var(--color-border)",
+        text: "var(--color-text)",
+        "text-muted": "var(--color-text-muted)",
+        primary: {
+          DEFAULT: "var(--color-primary)",
+          hover: "var(--color-primary-hover)",
+        },
+        secondary: {
+          DEFAULT: "var(--color-secondary)",
+          hover: "var(--color-secondary-hover)",
+        },
+        highlight: {
+          DEFAULT: "var(--color-highlight)",
+          text: "var(--color-highlight-text)",
+        },
+      },
+      fontFamily: {
+        sans: ["var(--font-sans)"],
+        heading: ["var(--font-heading)"],
+      },
+    },
   },
   plugins: [],
 };

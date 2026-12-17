@@ -3,41 +3,77 @@ import TypingText from "../components/TypingText";
 import Button from "../components/Button";
 import imagen from "../assets/images/DevIsai.png";
 import SocialIcon from "../components/SocialIcon";
+import portfolioData from "../data/portfolio.json";
+
+export const resolveBaseUrl = (path) => {
+  if (!path) return "";
+  if (/^https?:\/\//i.test(path)) return path;
+
+  const base = "/";
+  const normalizedBase = base.endsWith("/") ? base : `${base}/`;
+  const normalizedPath = path.replace(/^\/+/, "");
+  const relativeUrl = `${normalizedBase}${normalizedPath}`;
+
+  if (typeof window !== "undefined" && window.location?.origin) {
+    return new URL(relativeUrl, window.location.origin).toString();
+  }
+
+  return relativeUrl;
+};
+
+const extractHandle = (url, fallback) => {
+  if (!url) return fallback;
+  const cleaned = url.replace(/\/+$/, "");
+  const parts = cleaned.split("/");
+  return parts[parts.length - 1] || fallback;
+};
 
 const HeroSection = () => {
-  const texts = [
-    "Ingeniero de Software",
-    "Desarrollador FrontEnd",
-    "Desarrollador BackEnd",
-  ];
+  const { perfil, rolesHero } = portfolioData;
+
+  const texts =
+    Array.isArray(rolesHero) && rolesHero.length > 0
+      ? rolesHero
+      : [
+        perfil?.rol || "Ingeniero de Software",
+        "Desarrollador FrontEnd",
+        "Desarrollador BackEnd",
+      ];
+
+  const linkedinUser = extractHandle(perfil?.contacto?.linkedin);
+  const githubUser = extractHandle(perfil?.contacto?.github);
+
+  const handleScrollToProjects = () => {
+    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <div className="bg-gray-100 min-h-screen flex flex-col justify-center items-center px-10 mt-10">
-      {/* Contenedor principal */}
-      <div className="container mx-auto flex flex-col md:flex-row items-center gap-10 m-1">
+    <section className="bg-bg min-h-screen flex flex-col justify-center items-center px-6 sm:px-10 py-12 md:py-16">
+      {/* Contenedor principal centrado */}
+      <div className="w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10 lg:gap-14">
         {/* Columna derecha (imagen) */}
-        <div className="relative order-1 md:order-2">
-          <div className="w-80 h-80 bg-teal-500 rounded-full overflow-hidden shadow-lg">
+        <div className="relative order-1 mt-8 md:order-2 shrink-0 flex items-center justify-center">
+          <div className="w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 bg-primary rounded-full overflow-hidden shadow-lg ring-4 ring-surface">
             <img
-              src={imagen}
-              alt="Profile"
-              className="object-cover w-full h-full bg-blue-400"
+              src={perfil?.url_perfil_img || imagen}
+              alt={perfil?.nombre || "Foto de perfil"}
+              className="object-cover w-full h-full bg-surface-muted"
             />
           </div>
         </div>
 
         {/* Columna izquierda (texto e información) */}
-        <div className="text-center md:text-left flex flex-col items-center md:items-start order-2 md:order-1">
+        <div className="w-full min-w-0 flex-1 max-w-2xl text-center md:text-left flex flex-col items-center md:items-start order-2 md:order-1">
           {/* Etiqueta superior */}
-          <span className="bg-yellow-200 text-yellow-800 px-4 py-1 rounded-full text-sm font-medium mb-4">
-            Isai Flores
+          <span className="inline-block bg-highlight text-highlight-text px-4 py-1 rounded-full text-sm font-medium mb-4">
+            {perfil?.nombre || "Isai Flores"}
           </span>
 
           {/* Título */}
-          <h1 className="text-2xl md:text-5xl font-bold text-gray-800 mb-4 whitespace-nowrap">
+          <h1 className="w-full font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-text leading-tight mb-4">
             Soy{" "}
             <TypingText
-              className="inline text-teal-500"
+              className="inline text-primary"
               texts={texts}
               typingSpeed={100}
               pauseTime={1500}
@@ -45,35 +81,35 @@ const HeroSection = () => {
           </h1>
 
           {/* Descripción */}
-          <p className="text-gray-600 text-base md:w-1/2 mb-3">
-            Soy desarrollador de software con experiencia en el diseño e
-            implementación de soluciones tecnológicas tanto en frontend como
-            backend.
+          <p className="text-text-muted text-sm sm:text-base leading-relaxed max-w-xl mb-6">
+            {perfil?.resumen}
           </p>
 
           {/* Botones */}
-          <div className="flex flex-wrap justify-center md:justify-start gap-4">            
-            <Button text="Ver proyectos" variant="purple" onClick={() => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })} />
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 w-full">
             <Button
-              text="Descargar CV"
-              iconClass="fa-solid fa-download"
+              text="Ver proyectos"
+              variant="purple"
+              onClick={handleScrollToProjects}
+            />
+            <Button
               variant="blue"
-              downloadUrl="/Cv-IsaiAlejandroFlores.pdf" // Ruta o URL de tu archivo
+              downloadUrl={true}
             />
           </div>
         </div>
       </div>
 
-      {/* Íconos sociales */}
-      <div className="flex justify-center gap-6 mt-5">
-        {/* <SocialIcon platform="facebook" user="khaled.vegas.7" /> */}
-        {/* <SocialIcon platform="instagram" user="isaialef" /> */}
-        {/* <SocialIcon platform="whatsapp" user="3320468328" /> */}
-        {/* <a href="https://wa.me/######?text=¡Estoy+interesado!">Contáctame por WhatsApp</a> */}
-        {/* <SocialIcon platform="github" user="isaiale" /> */}
-        <SocialIcon platform="linkedin" user="isai-alejandro-flores" />
+      {/* Íconos sociales centrados */}
+      <div className="w-full max-w-6xl mx-auto flex justify-center items-center gap-6 mt-10">
+        {perfil?.contacto?.linkedin && (
+          <SocialIcon platform="linkedin" user={linkedinUser} />
+        )}
+        {perfil?.contacto?.github && (
+          <SocialIcon platform="github" user={githubUser} />
+        )}
       </div>
-    </div>
+    </section>
   );
 };
 

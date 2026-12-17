@@ -38,9 +38,9 @@ const TypingText = ({ texts, typingSpeed = 150, pauseTime = 2000, className = ""
   }, [charIndex, isDeleting, texts, textIndex, typingSpeed, pauseTime]);
 
   return (
-    <div className={`font-bold ${className}`}>
-      <span>{currentText}</span>
-      <span className="animate-blink text-black">|</span>
+    <div className={`font-heading font-bold ${className}`}>
+      <span className="text-primary">{currentText}</span>
+      <span className="animate-blink text-text">|</span>
     </div>
   );
 };

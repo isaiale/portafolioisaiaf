@@ -1,70 +1,109 @@
-# Getting Started with Create React App
+# Portafolio — Isai Alejandro Flores
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Portafolio personal desarrollado con **React** y **Tailwind CSS**. Incluye:
 
-## Available Scripts
+- Sistema de diseño tokenizado (`src/index.css` + `tailwind.config.js`).
+- Fuente única de contenido en `src/data/portfolio.json`.
+- Generación de CV en PDF bajo demanda con `@react-pdf/renderer`.
+- Asistente local basado en palabras clave (`Chatbot`).
 
-In the project directory, you can run:
+## Características
 
-### `npm start`
+- **Sistema de diseño unificado**: variables CSS en `src/index.css` mapeadas a utilidades de Tailwind (`bg`, `surface`, `surface-muted`, `border`, `text`, `text-muted`, `primary`, `secondary`, `highlight` y `font-heading`).
+- **Contenido centralizado**: `Navbar`, `HeroSection`, `Projects`, `ExperienceSection`, `AboutPage`, `Education`, `Footer` y `Chatbot` se alimentan desde `src/data/portfolio.json`. Para agregar información, basta con editar ese archivo.
+- **CV en PDF generado en el cliente**: la descarga usa `@react-pdf/renderer` y la plantilla `CVDocument.jsx` (formato Harvard de una columna), invocada desde `Button.jsx` con `downloadUrl={true}`. El PDF se arma con los datos del JSON; las secciones vacías no se muestran.
+- **Asistente interactivo**: `Chatbot` con normalización de texto (sin acentos ni mayúsculas) y coincidencia de palabras completas sobre perfil, stack, proyectos, experiencia, estudios, idiomas y contacto. Su base de conocimiento se genera desde el JSON.
+- **Ordenamiento y validación de enlaces**: `Projects` prioriza los proyectos con `destacado: true` y solo admite URLs de demo o código con rutas relativas seguras o protocolos `http`/`https`.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Estructura del proyecto
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```text
+src/
+├── assets/
+│   └── images/
+│       ├── chatbot.png
+│       └── DevIsai.png
+├── components/
+│   ├── Button.jsx
+│   ├── Chatbot.jsx
+│   ├── CVDocument.jsx
+│   ├── Education.jsx
+│   ├── Footer.jsx
+│   ├── LanguageSkill.jsx
+│   ├── Navbar.jsx
+│   ├── Projects.jsx
+│   ├── SkillTag.jsx
+│   ├── SocialIcon.jsx
+│   ├── TypingText.jsx
+│   └── Xperience.jsx
+├── data/
+│   └── portfolio.json
+├── pages/
+│   ├── AboutPage.jsx
+│   └── HeroSection.jsx
+├── styles/
+│   └── chatbots.css
+├── App.css
+├── App.jsx
+└── index.css
+```
 
-### `npm test`
+## Requisitos previos
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Node.js (se recomienda la versión LTS) y npm.
 
-### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Instalación y desarrollo local
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Clona el repositorio e instala las dependencias:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+   ```bash
+   git clone https://github.com/isaiale/portafolioisaiaf.git
+   cd portafolioisaiaf
+   npm install
+   ```
 
-### `npm run eject`
+2. Completa `src/data/portfolio.json` y verifica que sea JSON válido (ver la sección siguiente).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. Levanta el entorno de desarrollo:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+   ```bash
+   npm start
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+   > Si el proyecto usa Vite, el comando es `npm run dev`.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+4. Genera el bundle de producción:
 
-## Learn More
+   ```bash
+   npm run build
+   ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+El frontend consume `src/data/portfolio.json` en tiempo de compilación, por lo que cada cambio en los datos requiere reiniciar el servidor de desarrollo o volver a ejecutar el build.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Contenido en `portfolio.json`
 
-### Code Splitting
+| Sección | Uso | Campos principales |
+|---|---|---|
+| `perfil` | Hero, Sobre mí, Footer, Chatbot y encabezado del CV | `nombre`, `rol`, `resumen`, `introduccion`, `ubicacion`, `disponible`, `sitioWeb`, `contacto` (`email`, `telefono`, `github`, `linkedin`) |
+| `cv` | Opciones del PDF | `maxProyectos` |
+| `habilidades` | Sobre mí, Chatbot y CV | `categoria`, `items` |
+| `experiencia` | Línea de tiempo y CV | `puesto`, `empresa`, `ubicacion`, `inicio`, `fin`, `periodo`, `descripcion`, `logros`, `tecnologias` |
+| `proyectos` | Tarjetas de proyectos y CV | `titulo`, `descripcion`, `imagen`, `tecnologias`, `demoUrl`, `repoUrl`, `destacado` |
+| `educacion` | Estudios y CV | `institucion`, `titulo`, `ubicacion`, `inicio`, `fin`, `periodo`, `descripcion`, `promedio`, `honores`, `materiasRelevantes` |
+| `idiomas` | Sobre mí, Chatbot y CV | `language`, `percentage`, `nivel` |
+| `metodologias`, `herramientas` | Chatbot y CV | Listas de texto |
+| `certificaciones`, `reconocimientos`, `actividades`, `intereses` | Solo CV | Opcionales; si están vacías no se muestran |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Recomendaciones al editar el JSON:
 
-### Analyzing the Bundle Size
+- Cierra todas las comillas y elimina las comas finales.
+- Usa URLs completas (`https://...`) en `contacto`, `demoUrl` y `repoUrl`.
+- `percentage` debe ser numérico y cada habilidad debe tener `categoria`.
+- Escribe `inicio` y `fin` en formato `"AAAA-MM"` (o solo `"AAAA"`). Usa `"fin": "actual"` para un empleo vigente.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Despliegue
 
-### Making a Progressive Web App
+**Frontend (Vercel / GitHub Pages)**: publica el directorio de salida generado por `npm run build` y verifica que las rutas de imágenes en `portfolio.json` resuelvan desde `/` o por HTTPS.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Caché con Redis (opcional)**: configura las credenciales de tu instancia como variables de entorno en el servicio donde corra `utils/cache.js` y no las incluyas en el repositorio.

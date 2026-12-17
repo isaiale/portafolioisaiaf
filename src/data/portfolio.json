@@ -1,0 +1,225 @@
+{
+  "perfil": {
+    "nombre": "Isai Alejandro Flores",
+    "url_perfil_img": "https://res.cloudinary.com/dhhbkbzpk/image/upload/v1797534650/pry_potafolio_perfil/perfil_IAF.webp",
+    "rol": "Desarrollador Full-Stack Jr",
+    "resumen": "Desarrollador Full-Stack Jr con experiencia en aplicaciones web con .NET (C#), Angular, React y Node.js, bases de datos SQL Server y PostgreSQL, y pruebas automatizadas con xUnit, Jest y Playwright. Trabajo en equipos con metodologías ágiles (Scrum y XP).",
+    "introduccion": "Soy Isai Alejandro Flores, Ing. en Desarrollo y Gestión de Software con experiencia en frontend y backend. He trabajado en aplicaciones web, móviles y sistemas empresariales, aplicando metodologías ágiles como Scrum y XP. Me apasiona crear soluciones que brinden buenas experiencias de usuario y estoy comprometido con el aprendizaje continuo.",
+    "ubicacion": "Monterrey, N.L.",
+    "disponible": true,
+    "sitioWeb": "",
+    "contacto": {
+      "email": "isaialef20@gmail.com",
+      "telefono": "+52 771 191 5337",
+      "github": "https://github.com/isaiale",
+      "linkedin": "https://www.linkedin.com/in/isai-alejandro-flores"
+    }
+  },
+  "cv": {
+    "maxProyectos": 3
+  },
+  "habilidades": [
+    {
+      "categoria": "Frontend",
+      "items": [
+        "React",
+        "Angular",
+        "TypeScript",
+        "JavaScript",
+        "Tailwind CSS",
+        "HTML5",
+        "CSS"
+      ]
+    },
+    {
+      "categoria": "Backend",
+      "items": [
+        "Node.js",
+        "Express",
+        ".NET (C#)",
+        "PHP",
+        "Java (Spring Boot)",
+        "REST APIs",
+        "JWT",
+        "Socket.io"
+      ]
+    },
+    {
+      "categoria": "Bases de Datos & Caché",
+      "items": [
+        "SQL Server",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis"
+      ]
+    },
+    {
+      "categoria": "Testing & DevOps",
+      "items": [
+        "Docker",
+        "Git",
+        "xUnit",
+        "Jest",
+        "Playwright",
+        "Vercel",
+        "Azure Repos"
+      ]
+    }
+  ],
+  "experiencia": [
+    {
+      "id": "exp-1",
+      "puesto": "Desarrollador Full Stack Junior / Soporte a Aplicaciones",
+      "empresa": "Lumina Software",
+      "ubicacion": "Monterrey, N.L.",
+      "inicio": "2025-05",
+      "fin": "2026-10",
+      "periodo": "May 2025 - Oct 2026",
+      "descripcion": "Desarrollo full-stack, análisis de bases de datos SQL Server, soporte técnico y aseguramiento de calidad (QA).",
+      "logros": [
+        "Desarrollé y mantuve aplicaciones web escalables con .NET (C#) y Angular dentro de un entorno Scrum.",
+        "Gestioné y resolví tickets de desarrollo (análisis, base de datos, backend, frontend y pruebas), entregando de 1 a 2 requerimientos completos por semana y reduciendo los tiempos de respuesta a usuarios.",
+        "Implementé pruebas unitarias (xUnit, Jest) y end-to-end con Playwright, apoyándome en desarrollo asistido con IA (Claude Code), para disminuir errores en producción y asegurar entregas de mayor calidad."
+      ],
+      "tecnologias": [
+        ".NET (C#)",
+        "Angular",
+        "SQL Server",
+        "xUnit",
+        "Jest",
+        "Playwright"
+      ]
+    },
+    {
+      "id": "exp-2",
+      "puesto": "Desarrollador",
+      "empresa": "Like Phone",
+      "ubicacion": "San Pedro Garza García, N.L.",
+      "inicio": "2025-01",
+      "fin": "2025-04",
+      "periodo": "Ene 2025 - Abr 2025",
+      "descripcion": "",
+      "logros": [
+        "Implementé requerimientos frontend y backend con Node.js, Express, React Native y PHP.",
+        "Optimicé consultas y procedimientos almacenados en SQL Server.",
+        "Integré Socket.io para actualizar en tiempo real publicaciones y comentarios."
+      ],
+      "tecnologias": [
+        "Node.js",
+        "Express",
+        "React Native",
+        "PHP",
+        "SQL Server",
+        "Socket.io"
+      ]
+    },
+    {
+      "id": "exp-3",
+      "puesto": "Desarrollador Jr",
+      "empresa": "IFREH",
+      "ubicacion": "",
+      "inicio": "2024-01",
+      "fin": "2024-06",
+      "periodo": "Ene 2024 - Jun 2024",
+      "descripcion": "",
+      "logros": [
+        "Optimicé y desarrollé nuevas funcionalidades para un sistema ERP de registro notarial.",
+        "Desarrollé módulos de consulta de información y consultas SQL optimizadas para la extracción de datos."
+      ],
+      "tecnologias": [
+        "Java",
+        "Spring Boot",
+        "Angular",
+        "PostgreSQL"
+      ]
+    }
+  ],
+  "proyectos": [
+    {
+      "id": "ventro",
+      "titulo": "Punto de Venta (POS)",
+      "descripcion": "Sistema multi-tenant de punto de venta, gestión de inventario, catálogo digital con QR y suscripciones automatizadas para comercios locales.",
+      "imagen": "https://res.cloudinary.com/dhhbkbzpk/image/upload/f_webp/proyectos_img_portafolio/pry_ventas_online.webp",
+      "tecnologias": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "Mercado Pago API",
+        "Socket.io"
+      ],
+      "demoUrl": "https://my-market-navy.vercel.app/",
+      "repoUrl": "",
+      "destacado": true
+    },
+    {
+      "id": "App-movil",
+      "titulo": "Aplicación móvil",
+      "descripcion": "Aplicación móvil para mostrar productos y servicios de enfermería, ofreciendo información detallada.",
+      "imagen": "https://res.cloudinary.com/dhhbkbzpk/image/upload/v1797534232/proyectos_img_portafolio/pry_app_miEnferFav.webp",
+      "tecnologias": [
+        "Flutter",
+        "Dart"
+      ],
+      "demoUrl": "https://isaiale.itch.io/mi-app",
+      "repoUrl": "",
+      "destacado": false
+    },
+    {
+      "id": "E-commerce",
+      "titulo": "E-commerce web",
+      "descripcion": "Tienda en línea con carrito de compras, pasarela de pago y panel administrativo para gestión de productos y pedidos.",
+      "imagen": "https://res.cloudinary.com/dhhbkbzpk/image/upload/v1797533891/proyectos_img_portafolio/pry_mienfermerafav.webp",
+      "tecnologias": [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js",
+        "Stripe"
+      ],
+      "demoUrl": "https://mi-enfermera-favorita.vercel.app",
+      "repoUrl": "",
+      "destacado": false
+    }
+  ],
+  "educacion": [
+    {
+      "id": "edu-1",
+      "institucion": "Universidad Tecnológica de la Huasteca Hidalguense (UTHH)",
+      "titulo": "Ingeniería en Desarrollo y Gestión de Software",
+      "ubicacion": "Huejutla, Hidalgo",
+      "inicio": "2021",
+      "fin": "2025",
+      "periodo": "2021 - 2025",
+      "descripcion": "Titulado. Cédula profesional.",
+      "promedio": "",
+      "honores": [],
+      "materiasRelevantes": []
+    }
+  ],
+  "certificaciones": [],
+  "reconocimientos": [],
+  "actividades": [],
+  "intereses": [],
+  "idiomas": [
+    {
+      "language": "Español",
+      "percentage": 100,
+      "nivel": "Nativo"
+    },
+    {
+      "language": "Inglés",
+      "percentage": 40,
+      "nivel": "Básico"
+    }
+  ],
+  "metodologias": [
+    "Scrum",
+    "XP"
+  ],
+  "herramientas": [
+    "Visual Studio Code",
+    "IntelliJ IDEA"
+  ]
+}

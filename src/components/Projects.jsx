@@ -1,87 +1,183 @@
 import React from "react";
-import img1 from "../assets/images/img1.png";
-import img2 from "../assets/images/img2.png";
-import img3 from "../assets/images/img3.png";
-import img4 from "../assets/images/img4.png";
+import portfolioData from "../data/portfolio.json";
+
+// Los destacados primero, respetando el orden original en los demás
+const proyectos = Array.isArray(portfolioData?.proyectos)
+  ? [...portfolioData.proyectos].sort(
+      (a, b) => Number(!!b.destacado) - Number(!!a.destacado)
+    )
+  : [];
+
+const PLACEHOLDER_IMG =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect width="100%" height="100%" fill="#e5e7eb"/><text x="50%" y="50%" fill="#4b5563" font-family="sans-serif" font-size="16" text-anchor="middle" dy=".3em">Sin imagen</text></svg>`
+  );
+
+const isSafeUrl = (url = "") => {
+  if (!url) return false;
+  if (url.startsWith("/")) return true;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+};
+
+/* ---------- Colores por tecnología ---------- */
+
+// El orden importa: las claves más específicas van primero
+// ("react native" antes de "react", "javascript" antes de "java").
+const TECH_COLORS = [
+  ["typescript", "#3178c6"],
+  ["javascript", "#f7df1e"],
+  ["react native", "#149eca"],
+  ["react", "#149eca"],
+  ["angular", "#dd0031"],
+  ["tailwind", "#06b6d4"],
+  ["node", "#5fa04e"],
+  ["express", "#6b7280"],
+  ["mongo", "#47a248"],
+  ["redis", "#dc382d"],
+  ["postgres", "#336791"],
+  ["sql server", "#cc2927"],
+  ["mercado pago", "#009ee3"],
+  ["stripe", "#635bff"],
+  ["socket", "#4b5563"],
+  ["flutter", "#02569b"],
+  ["dart", "#0175c2"],
+  ["firebase", "#ffa000"],
+  [".net", "#512bd4"],
+  ["php", "#777bb4"],
+  ["spring", "#6db33f"],
+  ["java", "#e76f00"],
+  ["docker", "#2496ed"],
+];
+
+const FALLBACK_COLOR = "var(--color-primary)";
+
+const getTechColor = (tech = "") => {
+  const name = String(tech).toLowerCase();
+  const match = TECH_COLORS.find(([key]) => name.includes(key));
+  return match ? match[1] : FALLBACK_COLOR;
+};
+
+const TechChip = ({ tech }) => (
+  <span className="group inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-medium text-text transition-colors duration-200 hover:border-primary/50 hover:bg-primary/10">
+    <span
+      aria-hidden="true"
+      className="h-2 w-2 shrink-0 rounded-full ring-1 ring-black/10 transition-transform duration-200 group-hover:scale-125"
+      style={{ backgroundColor: getTechColor(tech) }}
+    />
+    {tech}
+  </span>
+);
+
+/* ---------- Componente ---------- */
 
 const Projects = () => {
-    const projects = [
-        {
-          title: "App Movil",
-          description:
-            "Es una aplicación móvil que complementa la tienda de productos y servicios de enfermería, ofreciendo a los usuarios una experiencia optimizada para dispositivos móviles.",
-          technologies: ["Flutter", "Dart"],
-          link: "https://isaiale.itch.io/mi-app",
-          image: img1, // Aquí usa la variable importada directamente
-        },
-        {
-          title: "Sitio Web de E-commerce",
-          description:
-            "Esta plataforma permite a los usuarios comprar, alquilar y reservar productos de enfermería de manera eficiente y accesible desde cualquier dispositivo mediante una Aplicación Web Progresiva (PWA).",
-          technologies: ["MongoDB", "Express.js","React.js", "Node.js"],
-          link: "https://mi-enfermera-favorita.vercel.app/",
-          image: img2, // Aquí usa la variable importada directamente
-        },
-        {
-          title: "Modelo de recomendación",
-          description:
-            "La aplicación fue desarrollada para que ofrezca recomendaciones personalizadas utilizando algoritmos de aprendizaje automático para mejorar la experiencia del usuario.",
-            technologies: ["Python", "Flask", "HTML", "CSS"],
-          link: "https://model-recomendacion.onrender.com/buy/Pantalon",
-          image: img3, // Aquí usa la variable importada directamente
-        },
-        {
-          title: "Prediccion a la resistencia a la compresión del concreto",
-          description:
-            "Ayuda a optimizar recursos, garantizar la calidad de los materiales y tomar decisiones más rápidas y precisas, reduciendo costos y aumentando la seguridad en proyectos de construcción.",
-          technologies: ["Python", "Flask", "bootstrap"],
-          link: "https://proyectom2flask.onrender.com/",
-          image: img4, // Aquí usa la variable importada directamente
-        },
-      ];      
-
   return (
-    <div className="bg-gray-100 py-8 px-4 min-h-screen mt-5">
-      <h1 className="text-3xl font-bold text-center mb-8">Mis Proyectos</h1>
-      <div className="container mx-auto grid grid-cols-1 md:grid-cols-1 lg:grid-cols-3 gap-6">
-        {projects.map((project, index) => (
-          <div
-            key={index}
-            className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
-          >
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-49 object-cover"
-            />
-            <div className="p-4">
-              <h2 className="text-xl font-semibold text-gray-800 mb-2">
-                {project.title}
-              </h2>
-              <p className="text-gray-600 mb-4">{project.description}</p>
-              <div className="flex flex-wrap gap-2 mb-4">
-                {project.technologies.map((tech, techIndex) => (
-                  <span
-                    key={techIndex}
-                    className="bg-teal-100 text-teal-600 text-sm font-medium px-2 py-1 rounded"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-teal-500 font-medium hover:underline"
-              >
-                Ver Proyecto →
-              </a>
-            </div>
+    <section
+      id="projects"
+      className="bg-bg py-12 px-4 sm:px-6 scroll-mt-20"
+    >
+      <div className="max-w-6xl mx-auto">
+        <h1 className="font-heading text-3xl font-bold text-center text-text mb-8">
+          Mis Proyectos
+        </h1>
+
+        {proyectos.length === 0 ? (
+          <p className="text-center text-text-muted">
+            Aún no hay proyectos para mostrar.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {proyectos.map((project, index) => {
+              const tecnologias = Array.isArray(project.tecnologias)
+                ? project.tecnologias
+                : [];
+              const safeDemoUrl = isSafeUrl(project.demoUrl) ? project.demoUrl : "";
+              const safeRepoUrl = isSafeUrl(project.repoUrl) ? project.repoUrl : "";
+
+              return (
+                <article
+                  key={project.id || `${project.titulo}-${index}`}
+                  className="flex flex-col justify-between bg-surface rounded-lg shadow-lg border border-border/60 overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                >
+                  <div>
+                    <div className="relative">
+                      <img
+                        src={project.imagen || PLACEHOLDER_IMG}
+                        alt={project.titulo}
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = PLACEHOLDER_IMG;
+                        }}
+                        className="w-full h-48 object-cover bg-surface-muted"
+                      />
+                      {project.destacado && (
+                        <span className="absolute top-2 left-2 bg-primary text-surface text-xs font-semibold px-2.5 py-1 rounded shadow-sm">
+                          ★ Destacado
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="p-4">
+                      <h2 className="font-heading text-xl font-semibold text-text mb-2">
+                        {project.titulo}
+                      </h2>
+                      <p className="text-text-muted text-sm leading-relaxed mb-4">
+                        {project.descripcion}
+                      </p>
+
+                      {tecnologias.length > 0 && (
+                        <ul
+                          className="flex flex-wrap gap-2"
+                          aria-label="Tecnologías utilizadas"
+                        >
+                          {tecnologias.map((tech, techIndex) => (
+                            <li key={`${tech}-${techIndex}`}>
+                              <TechChip tech={tech} />
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+
+                  {(safeDemoUrl || safeRepoUrl) && (
+                    <div className="px-4 pb-4 pt-2 flex gap-4 border-t border-border/40">
+                      {safeDemoUrl && (
+                        <a
+                          href={safeDemoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary font-medium hover:underline text-sm"
+                        >
+                          Ver Demo →
+                        </a>
+                      )}
+                      {safeRepoUrl && (
+                        <a
+                          href={safeRepoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-text-muted hover:text-text font-medium hover:underline text-sm"
+                        >
+                          Código →
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
           </div>
-        ))}
+        )}
       </div>
-    </div>
+    </section>
   );
 };
 
