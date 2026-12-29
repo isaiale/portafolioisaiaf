@@ -50,7 +50,7 @@ src/
 
 ## Requisitos previos
 
-- Node.js (se recomienda la versión LTS) y npm.
+- Node.js y npm.
 
 
 ## Instalación y desarrollo local
@@ -63,15 +63,13 @@ src/
    npm install
    ```
 
-2. Completa `src/data/portfolio.json` y verifica que sea JSON válido (ver la sección siguiente).
+2. Completa `src/data/portfolio.json` y verifica que sea JSON válido.
 
 3. Levanta el entorno de desarrollo:
 
    ```bash
    npm start
    ```
-
-   > Si el proyecto usa Vite, el comando es `npm run dev`.
 
 4. Genera el bundle de producción:
 
@@ -97,7 +95,6 @@ El frontend consume `src/data/portfolio.json` en tiempo de compilación, por lo 
 
 Recomendaciones al editar el JSON:
 
-- Cierra todas las comillas y elimina las comas finales.
 - Usa URLs completas (`https://...`) en `contacto`, `demoUrl` y `repoUrl`.
 - `percentage` debe ser numérico y cada habilidad debe tener `categoria`.
 - Escribe `inicio` y `fin` en formato `"AAAA-MM"` (o solo `"AAAA"`). Usa `"fin": "actual"` para un empleo vigente.
@@ -105,5 +102,3 @@ Recomendaciones al editar el JSON:
 ## Despliegue
 
 **Frontend (Vercel / GitHub Pages)**: publica el directorio de salida generado por `npm run build` y verifica que las rutas de imágenes en `portfolio.json` resuelvan desde `/` o por HTTPS.
-
-**Caché con Redis (opcional)**: configura las credenciales de tu instancia como variables de entorno en el servicio donde corra `utils/cache.js` y no las incluyas en el repositorio.
